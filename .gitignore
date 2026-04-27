@@ -1,56 +1,41 @@
-```
+```gitignore
 # Dependencies
-node_modules/
-frontend/node_modules/
-
-# Build artifacts
-frontend/dist/
-
-# Python
 __pycache__/
 *.pyc
 *.pyo
 *.pyd
+*.egg-info/
+.eggs/
 .Python
-env/
 venv/
 .venv/
-pip-log.txt
-pip-delete-this-directory.txt
-.tox/
-.coverage
-.coverage.*
-.cache
-nosetests.xml
-coverage.xml
-*.cover
-*.log
-.git/modules/
-.DS_Store
-Thumbs.db
-
-# Database
-backend/blog.db
-
-# Environment variables
 .env
 .env.local
 .env.*
 
-# IDE
+# Build artifacts
+build/
+dist/
+*.so
+*.dylib
+*.dll
+
+# Logs
+*.log
+
+# Editor/IDE
 .vscode/
 .idea/
+*.swp
+*.swo
+*.tmp
 
-# Package manager
-package-lock.json
-yarn.lock
+# Coverage
+.coverage
+coverage/
+htmlcov/
 
-# OS generated files
-.DS_Store
-.DS_Store?
-._*
-.Spotlight-V100
-.Trashes
-ehthumbs.db
-Thumbs.db
+# Testing
+.pytest_cache/
+.mypy_cache/
 ```

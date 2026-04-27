@@ -164,12 +164,60 @@ Each article is stored in its own directory under `/articles/`:
 │       └── image2.jpg
 ```
 
+## Production Deployment with Gunicorn
+
+For production deployment, use Gunicorn to serve the application on a single port:
+
+```bash
+cd /workspace/backend
+gunicorn main:app -w 4 -k uvicorn.workers.UvicornWorker --bind 0.0.0.0:8000
+```
+
+The application will be available at `http://localhost:8000`
+
+### Docker Deployment (Optional)
+
+Create a `Dockerfile`:
+```dockerfile
+FROM python:3.9-slim
+
+WORKDIR /app
+
+# Install system dependencies
+RUN apt-get update && apt-get install -y \
+    gcc \
+    && rm -rf /var/lib/apt/lists/*
+
+# Install Python dependencies
+COPY backend/requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt gunicorn
+
+# Copy backend code
+COPY backend/ ./backend/
+COPY articles/ ./articles/
+COPY frontend/dist/ ./frontend/dist/
+
+WORKDIR /app/backend
+
+EXPOSE 8000
+
+CMD ["gunicorn", "main:app", "-w", "4", "-k", "uvicorn.workers.UvicornWorker", "--bind", "0.0.0.0:8000"]
+```
+
 ## Configuration
 
-The application uses the following default ports:
-- Backend API: 8000
-- Frontend Dev Server: 3000
+### Development Mode
+During development, the application uses two ports:
+- Backend API: 8000 (FastAPI/Uvicorn)
+- Frontend Dev Server: 3000 (Vite with hot-reload)
 
-These can be modified in:
-- Backend: `main.py` (uvicorn.run parameters)
-- Frontend: `vite.config.js` (server.port)
+The Vite dev server proxies API requests to the backend automatically.
+
+### Production Mode
+In production, everything runs on a single port (8000):
+- FastAPI serves both the API and static frontend files
+- Deployed via Gunicorn with Uvicorn workers
+
+Port configuration:
+- Backend: `main.py` (uvicorn.run parameters or Gunicorn --bind)
+- Frontend: `vite.config.js` (server.port for dev only)
